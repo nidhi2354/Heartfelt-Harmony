@@ -1,0 +1,45 @@
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(var(--rotate-start));
+  }
+  100% {
+    transform: translateY(110vh) rotate(var(--rotate-end));
+  }
+}
+
+.heart {
+  --rotate-start: 0deg;
+  --rotate-end: 720deg;
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background-color: hsl(var(--primary) / 0.5);
+  animation: fall 5s linear infinite;
+  transform-origin: center;
+  margin-top: -20px;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: inherit;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart::after {
+  top: 0;
+  left: 10px;
+  transform: rotate(-45deg);
+  transform-origin: 100% 100%;
+}
